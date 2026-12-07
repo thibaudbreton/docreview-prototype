@@ -8,6 +8,7 @@
 
 ## Run log
 
+- **2026-12-07 (nightly routine):** completed TH2 (verification only — already implemented in the sources since 2026-10-06, so the box was ticked without a code change or rebuild). Blocked: none. Remaining untouched: TH3, TH4, TH5, TH6. Note: this run is stacked on the unmerged TH1 branch (`claude/ticket-th1-bottom-padding`) because TH1 is still unchecked on `main`; TH3 and TH5 name `suivi-experts-et-versions.html`, which no longer exists (Follow-up now lives in `compliance.html`), so those tickets need re-scoping before they are picked up.
 - **2026-11-24 (nightly routine):** completed TH1. Blocked: none. Remaining untouched: TH2, TH3, TH4, TH5, TH6. Note: no jsdom link-check script exists in the repo; the change is CSS-only (no hrefs or scripts touched).
 
 > Consolidated from three audit passes (ad-hoc functional audit, `workflow-continuity-audit`, `journey-experience-audit`) run on 2026-08-13. Prototype / UI-only: fixes are about making the demo internally consistent and trustworthy for moderated user testing, not about production hardening. Build in order within each group; groups themselves are roughly ordered by how much they block a credible test session. Aligns with `SPEC-domain-model.md`, `SPEC-review-table.md`, `TICKETS-followup-workflow.md`.
@@ -181,7 +182,8 @@ Test participants run the prototype on laptops with limited vertical screen real
   `.wrap{padding:...80px}` on both files reserves 80px of trailing whitespace at the end of every scroll. That padding value is copied from `revue-documentaire.html`/`suivi-experts-et-versions.html`'s `.doc-scroll`, where it's load-bearing — it stops the last table row from being hidden behind the floating `.sel-bar` bulk-action bar. Neither Home nor Dashboard has any floating element covering their bottom edge, so on these two screens it's just 80px of dead space. Measured on Dashboard: total content is 949px against 598px of usable height (header deducted) on a 650px-tall viewport — this padding alone is ~9% of that overflow.
   Fix: reduce to `var(--space-6)` (24px) or `var(--space-8)` (32px) on both files' `.wrap`.
 
-- [ ] **TH2 — Remove the redundant "Requirements review" title block**
+- [x] **TH2 — Remove the redundant "Requirements review" title block**
+  > Done (ticked 2026-12-07, no code change needed): the block was already removed on 2026-10-06 — `revue-documentaire.html` has no `.review-head` and no "Requirements review" heading any more; the title now opens the triage bar (`.tri-title`) and the shown count lives in the toolbar (`.shown-count`). See the Page Title entry in `COMPONENTS.md`.
   File: `revue-documentaire.html` (`.review-head`, ~line 1334).
   The H2 "Requirements review" + subtitle ("820 shown — verify class, activity, managers, experts and statuses") duplicate information already on screen: the active mode tab already reads "Review", and the triage stats bar directly above already shows "820 requirements" plus the incomplete/to-review/to-validate/allocated counts. Costs 35px (19px content + 16px margin-bottom) in a layout where the table itself gets only 416px (64%) of a 650px viewport to show ~9-10 rows.
   Fix: delete the block, or fold its subtitle into the `.rtoolbar` row as a small caption next to the search box.
